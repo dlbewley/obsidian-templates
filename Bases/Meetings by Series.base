@@ -1,6 +1,7 @@
 filters:
   and:
     - contentType == "Meeting"
+    - '!file.inFolder("Templates")'
 formulas:
   recording_link: if(recording, link(recording, "📹"), "")
   series_link: if(series, link(series, "🔄"), "")

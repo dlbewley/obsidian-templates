@@ -57,6 +57,8 @@ contenttype: Journal
 tags:
   - weekly
   - ${year}-W${weekPadded}
+period_start: ${formatDate(startOfWeek)}
+period_end: ${formatDate(endOfWeek)}
 ---
 
 # Week of ${formatDate(startOfWeek)} to ${formatDate(endOfWeek)}
@@ -93,10 +95,5 @@ console.log("Rename completed");
 
 ## 📅 Meetings
 
-```dataview
-TABLE date AS Date, summary AS Summary, series AS Series
-FROM "Meetings"
-WHERE contentType = "Meeting" AND file.name >= "<% formatDate(startOfWeek) %>" AND file.name < "<% formatDate(dayAfterWeek) %>"
-SORT file.name ASC
-```
+![[Meetings by Date.base#In Date Range]]
 
