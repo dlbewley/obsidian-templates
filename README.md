@@ -112,6 +112,24 @@ If those meetings are part of a series they include a `series` property pointing
 
 It may make sense to move the dated meeting notes to a subdirectory at some point.
 
+The `date` property on a meeting note holds the meeting start time as an ISO 8601 datetime with a literal `T`, for example `date: 2026-12-15T13:00`. With the `T`, [Dataview](https://blacksmithgu.github.io/obsidian-dataview/) and Bases treat the value as a real date, so you can format and compare it:
+
+```dataview
+TABLE dateformat(date, "HH:mm") AS Time, summary AS Summary, series AS Series
+FROM "Meetings"
+WHERE contentType = "Meeting" AND date >= date(2026-12-14) AND date < date(2026-12-21)
+SORT date ASC
+```
+
+Dataview reads `2026-12-15 13:00` (with a space) as plain text. To get a date-time picker in the Properties panel, set the property type of `date` to **Date & time**, which adds `"date": "datetime"` to `.obsidian/types.json`. Don't set it to **Date**, because that drops the time.
+
+To convert older notes that use the space-separated form, run [bin/migrate_meeting_dates.py](bin/migrate_meeting_dates.py) from the vault root. It does a dry run by default and lists any values it can't convert, such as wikilinks, so you can fix those by hand:
+
+```bash
+python3 bin/migrate_meeting_dates.py Meetings          # preview
+python3 bin/migrate_meeting_dates.py --apply Meetings  # write changes
+```
+
 ```
 Meetings/
   ├── 2026-04-05 Fidget Spinner.md

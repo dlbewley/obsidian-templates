@@ -1,6 +1,6 @@
 ---
 contentType: Meeting
-date: <% tp.file.creation_date() %>
+date: <% tp.file.creation_date("YYYY-MM-DDTHH:mm") %>
 tags:
   - <% tp.date.now("YYYY-MM") %>
 Topics:
