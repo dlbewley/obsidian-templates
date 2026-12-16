@@ -53,12 +53,7 @@ console.log("Rename completed");
 
 ## 📅 Meetings
 
-```dataview
-TABLE WITHOUT ID dateformat(date, "HH:mm") AS Time, file.link AS Meeting, summary AS Summary
-FROM [[]]
-WHERE (contentType = "Meeting")
-SORT date ASC
-```
+![[Meetings by Date.base#On This Day]]
 
 ## 📘 Notes
 -

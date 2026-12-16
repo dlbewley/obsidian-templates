@@ -1,16 +1,23 @@
 filters:
   and:
     - contentType == "Meeting"
+    - '!file.inFolder("Templates")'
 formulas:
   recording_link: if(recording, link(recording, "📹"), "")
   series_link: if(series, link(series, "🔄"), "")
   meeting_date: if(date, date.format("YYYY-MM-DD ddd"), "")
+  meeting_time: if(date, date.format("HH:mm"), "")
+  meeting_day_time: if(date, date.format("ddd MM-DD HH:mm"), "")
 properties:
   date:
     displayName: Date
   summary:
     displayName: Summary
   formula.meeting_date:
+    displayName: When
+  formula.meeting_time:
+    displayName: Time
+  formula.meeting_day_time:
     displayName: When
   formula.series_link:
     displayName: Series
@@ -34,7 +41,7 @@ views:
       and:
         - date.format("YYYY-MM-DD") == this.file.basename
     order:
-      - formula.meeting_date
+      - formula.meeting_time
       - file.name
       - summary
       - formula.recording_link
@@ -77,7 +84,7 @@ views:
         - date >= date(this.period_start)
         - date < (date(this.period_end) + "1 day")
     order:
-      - formula.meeting_date
+      - formula.meeting_day_time
       - file.name
       - summary
       - formula.recording_link

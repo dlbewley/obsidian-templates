@@ -183,7 +183,7 @@ These are based on the works of others. I have modified them to better suit my n
 These are basic templates that may use dataviewjs to perform some inline queries.
 
 * [daily.md](Templates/daily.md)
-  - Create a daily note
+  - Create a daily note. Embeds the **On This Day** view of [Meetings by Date.base](Bases/Meetings%20by%20Date.base) to list the day's meetings by start time.
 
 * [Person.md](Templates/Person.md)
   - Collect details about a person and generate dynamic links to find emails, git repos, and company profiles
@@ -212,12 +212,19 @@ These are basic templates that may use dataviewjs to perform some inline queries
   - Create a quarterly connections note used for employee reviews.
 
 * [weekly.md](Templates/weekly.md)
-  - Create a weekly note with links to all days that week
+  - Create a weekly note with links to all days that week. Writes `period_start` and `period_end` (Monday and Sunday, plain `YYYY-MM-DD`) and embeds the **In Date Range** view of [Meetings by Date.base](Bases/Meetings%20by%20Date.base) to list the week's meetings.
 
 ## Obsidian Bases
 
 * [Clippings.base](Bases/Clippings.base)
   - Table and card views over notes in `Clippings/`, ordered by content type and metadata (for example `Topics`, `url`, `reviewed`).
+
+* [Meetings by Date.base](Bases/Meetings%20by%20Date.base)
+  - Meeting notes filtered by their `date` property. Journal pages embed a view by name, and `this` refers to the embedding page:
+    - **On This Day**: meetings whose `date` matches the daily note's filename, with a Time column (embedded by [daily.md](Templates/daily.md)).
+    - **In Date Range**: meetings from `this.period_start` through `this.period_end`, inclusive, with a day-and-time column (embedded by [weekly.md](Templates/weekly.md)).
+    - **This Month**, **This Week** and **All by Date** are also available.
+  - Excludes `Templates/` so the unfilled `date` in [Meeting.md](Templates/Meeting.md) doesn't break the date filters.
 
 * [Meetings by Series.base](Bases/Meetings%20by%20Series.base)
   - Meeting notes grouped by `series`, with formula columns for recording and series links; includes filtered views such as meetings in the current month.
