@@ -31,7 +31,7 @@ summary:
 
 ## 📅 Instances
 ```dataview
-LIST date + " — " + summary
+LIST dateformat(date, "yyyy-MM-dd HH:mm") + " — " + summary
 FROM "Meetings"
 WHERE series = this.file.link
 SORT date DESC

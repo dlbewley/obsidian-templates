@@ -56,7 +56,7 @@ Use this schema (matches `Templates/Meeting.md`):
 ```yaml
 ---
 contentType: Meeting
-date: YYYY-MM-DD HH:MM   # local time, 24h
+date: YYYY-MM-DDTHH:mm   # local time, 24h, ISO 8601 with a literal "T" (e.g. 2026-12-15T13:00) so Dataview and Bases parse it as a datetime
 tags:
   - YYYY-MM
 Topics:

@@ -72,6 +72,9 @@ Use `Edit`, not `Write`, to preserve the user's manual notes.
 - If `recording:` in frontmatter is empty and we found one, set it.
 - If `recording:` is already set and we found a different one, do NOT overwrite — append to the `## 📚 Documents` list instead and flag.
 
+**Date:**
+- If `date:` uses the legacy space-separated form (`YYYY-MM-DD HH:MM`), rewrite it to `YYYY-MM-DDTHH:mm` (zero-pad a one-digit hour). Leave any other value alone and flag it in the summary.
+
 **Documents section:**
 - Find the `## 📚 Documents` heading (create one immediately after the `Date:` / header block if missing).
 - Append new `- [Name](url)` lines for each new URL, using a clear label ("Chat Transcript", "Notes by Gemini", "Running Meeting Notes", or the attachment title).

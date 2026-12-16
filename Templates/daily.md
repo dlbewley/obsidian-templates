@@ -52,14 +52,13 @@ console.log("Rename completed");
 - \#todo \[\]
 
 ## 📅 Meetings
--
-```dataview
-TABLE summary
-FROM [[]]
-WHERE (contentType = "Meeting" OR contentType = "MeetingSeries")
-sort file.ctime DESC
-```
 
+```dataview
+TABLE WITHOUT ID dateformat(date, "HH:mm") AS Time, file.link AS Meeting, summary AS Summary
+FROM [[]]
+WHERE (contentType = "Meeting")
+SORT date ASC
+```
 
 ## 📘 Notes
 -
